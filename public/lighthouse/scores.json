@@ -1,19 +1,19 @@
 {
   "measured": true,
-  "commit": "aed18903ce696dd8cfa6e7800d50b1131da276cc",
-  "date": "2026-07-27T12:23:43.603Z",
-  "runUrl": "https://github.com/usama-hafeez/gig-connect/actions/runs/30265557892",
+  "commit": "860bac556d0f4e05d8bd1887a3f9fcaa783fbf3e",
+  "date": "2026-07-27T12:29:29.411Z",
+  "runUrl": "https://github.com/usama-hafeez/gig-connect/actions/runs/30265952162",
   "categories": {
-    "performance": 0.84,
+    "performance": 0.85,
     "accessibility": 1,
     "best-practices": 1,
     "seo": 1
   },
   "metrics": {
-    "fcpMs": 2855.2581250000003,
-    "lcpMs": 3443.50975,
-    "tbtMs": 153.5,
-    "siMs": 2855.2581250000003
+    "fcpMs": 2850.674875,
+    "lcpMs": 3436.4098499999996,
+    "tbtMs": 151.5,
+    "siMs": 2850.674875
   },
   "bundle": {
     "initialKb": 250,
