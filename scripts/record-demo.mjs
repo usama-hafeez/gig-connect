@@ -80,13 +80,14 @@ await shoot(900);
 await page.locator('[data-testid^="book-btn-"]').first().click();
 await input('booking-date').waitFor({ timeout: 15_000 });
 const date = new Date();
-for (let offset = 1; offset <= 7; offset++) {
+for (let offset = 1; offset <= 8; offset++) {
+  if (await input('booking-address').isVisible().catch(() => false)) break;
   date.setDate(date.getDate() + 1);
   await input('booking-date').fill(date.toISOString().slice(0, 10));
   await page.getByTestId('slot-10:00').click();
   await page.getByTestId('to-details-btn').click();
   const visible = await input('booking-address')
-    .isVisible({ timeout: 800 })
+    .isVisible({ timeout: 5000 })
     .catch(() => false);
   if (visible) break;
 }

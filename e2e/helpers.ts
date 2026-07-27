@@ -30,16 +30,24 @@ export function nativeInput(page: Page, testId: string) {
 export async function createBookingViaUi(page: Page): Promise<void> {
   await page.locator('[data-testid^="book-btn-"]').first().click();
   await expect(nativeInput(page, 'booking-date')).toBeVisible();
-  for (let offset = 1; offset <= 7; offset++) {
+  for (let offset = 1; offset <= 8; offset++) {
+    // If a previous iteration already reached the details stage (its
+    // visibility check can lag under CI load), stop immediately — the
+    // date input no longer exists there.
+    if (await nativeInput(page, 'booking-address').isVisible().catch(() => false)) break;
     const date = new Date();
     date.setDate(date.getDate() + offset);
     await nativeInput(page, 'booking-date').fill(date.toISOString().slice(0, 10));
     await page.getByTestId('slot-10:00').click();
     await page.getByTestId('to-details-btn').click();
-    if (await nativeInput(page, 'booking-address').isVisible({ timeout: 1000 }).catch(() => false)) {
-      break;
+    try {
+      await nativeInput(page, 'booking-address').waitFor({ state: 'visible', timeout: 8000 });
+      break; // date accepted
+    } catch {
+      // availability validator rejected this weekday; try the next date
     }
   }
+  await expect(nativeInput(page, 'booking-address')).toBeVisible();
   await nativeInput(page, 'booking-address').fill('1 Demo Street');
   await page.getByTestId('to-confirm-btn').click();
   await page.getByTestId('submit-booking-btn').click();
