@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # committing the measured scores back
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-test-measure-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build (root base, for local serving and Lighthouse)
+        run: npm run build
+
+      - name: End-to-end tests
+        run: npm run e2e
+        env:
+          CI: 'true'
+
+      - name: Lighthouse CI (fails the build below the thresholds in lighthouserc.json)
+        run: npx --yes @lhci/cli@0.15.x autorun
+
+      - name: Extract measured scores and badge
+        run: node scripts/extract-scores.mjs
+
+      - name: Build for GitHub Pages (scores baked in)
+        run: |
+          npm run build:pages
+          # SPA fallback: Pages serves 404.html for unknown paths like /tabs/...
+          cp dist/gigconnect-demo/browser/index.html dist/gigconnect-demo/browser/404.html
+
+      - name: Commit measured scores back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/lighthouse/scores.json lighthouse/badge.json
+          git diff --cached --quiet || git commit -m "chore: record lighthouse scores for ${GITHUB_SHA::7} [skip ci]"
+          git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/gigconnect-demo/browser
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

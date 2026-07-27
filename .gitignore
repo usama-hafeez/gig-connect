@@ -38,6 +38,11 @@ testem.log
 /typings
 __screenshots__/
 
+# Test and measurement output
+/test-results
+/playwright-report
+/.lighthouseci
+
 # System files
 .DS_Store
 Thumbs.db

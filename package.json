@@ -5,8 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:pages": "ng build --base-href /gig-connect/",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "serve:dist": "http-server dist/gigconnect-demo/browser -p 4300 -c-1 --proxy http://localhost:4300?"
   },
   "prettier": {
     "printWidth": 100,
@@ -22,12 +26,18 @@
   },
   "private": true,
   "dependencies": {
+    "@angular/cdk": "^20.2.0",
     "@angular/common": "^20.3.0",
     "@angular/compiler": "^20.3.0",
     "@angular/core": "^20.3.0",
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
     "@angular/router": "^20.3.0",
+    "@angular/service-worker": "^20.3.0",
+    "@ionic/angular": "^8.7.0",
+    "@stripe/stripe-js": "^7.0.0",
+    "ionicons": "^8.0.0",
+    "leaflet": "^1.9.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -36,13 +46,13 @@
     "@angular/build": "^20.3.32",
     "@angular/cli": "^20.3.32",
     "@angular/compiler-cli": "^20.3.0",
-    "@types/jasmine": "~5.1.0",
-    "jasmine-core": "~5.9.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.9.2"
+    "@playwright/test": "^1.55.0",
+    "@types/leaflet": "^1.9.0",
+    "gifenc": "^1.0.3",
+    "http-server": "^14.1.1",
+    "jsdom": "^25.0.0",
+    "pngjs": "^7.0.0",
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.0"
   }
 }
