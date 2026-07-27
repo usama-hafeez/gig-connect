@@ -59,8 +59,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/lighthouse/scores.json lighthouse/badge.json
-          git diff --cached --quiet || git commit -m "chore: record lighthouse scores for ${GITHUB_SHA::7} [skip ci]"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record lighthouse scores for ${GITHUB_SHA::7} [skip ci]"
+            # A re-run starts from an older SHA while main may have moved
+            # (e.g. the previous attempt's scores commit). Rebase our scores
+            # commit on top, keeping our freshly measured values on conflict.
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
+          fi
 
       - uses: actions/configure-pages@v5
         with:
