@@ -113,6 +113,7 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
                 formControlName="text"
                 label="How did it go?"
                 labelPlacement="stacked"
+                fill="outline"
                 rows="3"
                 data-testid="review-text"
               />
@@ -141,18 +142,22 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
     </ion-content>
   `,
   styles: `
+    h1 {
+      margin: 8px 0 4px;
+    }
     .meta {
-      color: #6b7280;
+      color: var(--gc-muted);
+      margin: 4px 0 var(--gc-gap);
     }
     .timeline {
       list-style: none;
       padding: 0;
-      margin: 20px 0;
+      margin: var(--gc-gap) 0;
     }
     .timeline li {
       position: relative;
       padding: 6px 0 6px 28px;
-      color: #9ca3af;
+      color: #64748b;
     }
     .timeline li::before {
       content: '';
@@ -162,7 +167,7 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #d1d5db;
+      background: #334155;
     }
     .timeline li.done {
       color: inherit;
@@ -178,10 +183,10 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
       margin-bottom: 8px;
     }
     .paid {
-      color: #047857;
+      color: var(--gc-success);
     }
     ion-button {
-      margin-top: 8px;
+      margin-top: 12px;
       margin-right: 8px;
     }
   `,

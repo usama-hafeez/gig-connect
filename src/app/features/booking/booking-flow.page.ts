@@ -15,7 +15,6 @@ import {
   IonContent,
   IonHeader,
   IonInput,
-  IonItem,
   IonNote,
   IonTextarea,
   IonTitle,
@@ -44,7 +43,6 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
     IonContent,
     IonHeader,
     IonInput,
-    IonItem,
     IonNote,
     IonTextarea,
     IonTitle,
@@ -70,16 +68,15 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
           @case ('slot') {
             <h2>1 · Pick a date and time</h2>
             <form [formGroup]="slotForm">
-              <ion-item lines="none">
-                <ion-input
-                  formControlName="date"
-                  type="date"
-                  label="Date"
-                  labelPlacement="stacked"
-                  [min]="today"
-                  data-testid="booking-date"
-                />
-              </ion-item>
+              <ion-input
+                formControlName="date"
+                type="date"
+                label="Date"
+                labelPlacement="stacked"
+                fill="outline"
+                [min]="today"
+                data-testid="booking-date"
+              />
               @if (dateError(); as message) {
                 <ion-note color="danger" data-testid="error-date">{{ message }}</ion-note>
               }
@@ -104,29 +101,27 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
           @case ('details') {
             <h2>2 · Details</h2>
             <form [formGroup]="detailsForm">
-              <ion-item lines="none">
-                <ion-input
-                  formControlName="address"
-                  label="Address or meeting point"
-                  labelPlacement="stacked"
-                  placeholder="e.g. 1 Demo Street"
-                  data-testid="booking-address"
-                />
-              </ion-item>
+              <ion-input
+                formControlName="address"
+                label="Address or meeting point"
+                labelPlacement="stacked"
+                fill="outline"
+                placeholder="e.g. 1 Demo Street"
+                data-testid="booking-address"
+              />
               @if (detailsForm.controls.address.touched && detailsForm.controls.address.invalid) {
                 <ion-note color="danger" data-testid="error-address">
                   Where should {{ pro.name }} go?
                 </ion-note>
               }
-              <ion-item lines="none">
-                <ion-textarea
-                  formControlName="notes"
-                  label="Notes (optional)"
-                  labelPlacement="stacked"
-                  rows="3"
-                  data-testid="booking-notes"
-                />
-              </ion-item>
+              <ion-textarea
+                formControlName="notes"
+                label="Notes (optional)"
+                labelPlacement="stacked"
+                fill="outline"
+                rows="3"
+                data-testid="booking-notes"
+              />
             </form>
             <div class="nav">
               <ion-button fill="outline" (click)="stage = 'slot'">Back</ion-button>
@@ -159,19 +154,23 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   `,
   styles: `
     .meta {
-      color: #6b7280;
+      color: var(--gc-muted);
       font-size: 14px;
+      margin: 4px 0 var(--gc-gap);
+    }
+    h2 {
+      margin: var(--gc-gap) 0 8px;
     }
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
       margin: 12px 0;
     }
     .nav {
       display: flex;
       justify-content: space-between;
-      margin-top: 16px;
+      margin-top: var(--gc-gap);
     }
     ion-note {
       display: block;

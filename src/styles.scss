@@ -1,24 +1,80 @@
+/* Dark theme. One palette, defined once: slate surfaces, teal primary.
+   Components read these variables; page styles only add layout. */
 :root {
-  --ion-color-primary: #0f766e;
-  --ion-color-primary-rgb: 15, 118, 110;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #0d685f;
-  --ion-color-primary-tint: #27847c;
+  color-scheme: dark;
+
+  --ion-color-primary: #14b8a6;
+  --ion-color-primary-rgb: 20, 184, 166;
+  --ion-color-primary-contrast: #04231d;
+  --ion-color-primary-contrast-rgb: 4, 35, 29;
+  --ion-color-primary-shade: #10a292;
+  --ion-color-primary-tint: #2cc5b4;
+
+  --ion-background-color: #0b1220;
+  --ion-background-color-rgb: 11, 18, 32;
+  --ion-text-color: #e2e8f0;
+  --ion-text-color-rgb: 226, 232, 240;
+
+  /* Stepped surfaces Ionic derives inner UI from (tracks, fills, lines). */
+  --ion-background-color-step-50: #111a2c;
+  --ion-background-color-step-100: #16213a;
+  --ion-background-color-step-150: #1b2946;
+  --ion-background-color-step-200: #213050;
+  --ion-background-color-step-250: #263751;
+  --ion-background-color-step-300: #2c3f5e;
+  --ion-background-color-step-350: #324667;
+  --ion-background-color-step-400: #384e70;
+  --ion-text-color-step-400: #a5b4cb;
+  --ion-text-color-step-600: #8494ad;
+
+  --ion-toolbar-background: #0f1729;
+  --ion-tab-bar-background: #0f1729;
+  --ion-item-background: transparent;
+  --ion-border-color: #263450;
+
+  /* App-level tokens used across components. */
+  --gc-surface: #111a2e;
+  --gc-surface-raised: #16213a;
+  --gc-border: #2a3a58;
+  --gc-muted: #94a3b8;
+  --gc-success: #34d399;
+  --gc-danger: #f87171;
+  --gc-warn: #fbbf24;
+  --gc-radius: 10px;
+  --gc-gap: 16px;
 }
 
 html,
 body {
   margin: 0;
-  background: var(--ion-background-color, #fff);
+  background: var(--ion-background-color);
+}
+
+/* Visible borders on every text control, uniform radius and spacing.
+   fill="outline" draws the frame; these set its colour and rhythm. */
+ion-input,
+ion-textarea,
+ion-select {
+  --border-color: var(--gc-border);
+  --border-radius: var(--gc-radius);
+  --highlight-color-focused: var(--ion-color-primary);
+  --placeholder-color: #64748b;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+ion-content {
+  --padding-top: 4px;
+  --padding-bottom: 24px;
 }
 
 .leaflet-container {
   font: inherit;
+  background: var(--gc-surface);
 }
 
 /* Card highlighted when its map marker is selected. */
 .gc-card-active {
   outline: 2px solid var(--ion-color-primary);
-  border-radius: 8px;
+  border-radius: var(--gc-radius);
 }

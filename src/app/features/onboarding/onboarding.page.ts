@@ -110,21 +110,20 @@ const DEFAULT_ERRORS: Record<string, string> = {
                   </ion-radio-group>
                 }
                 @case ('select') {
-                  <ion-item lines="none">
-                    <ion-select
-                      [formControlName]="field.key"
-                      [label]="field.label"
-                      labelPlacement="stacked"
-                      interface="popover"
-                      [attr.data-testid]="'input-' + field.key"
-                    >
-                      @for (option of field.options; track option.value) {
-                        <ion-select-option [value]="option.value">
-                          {{ option.label }}
-                        </ion-select-option>
-                      }
-                    </ion-select>
-                  </ion-item>
+                  <ion-select
+                    [formControlName]="field.key"
+                    [label]="field.label"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    interface="popover"
+                    [attr.data-testid]="'input-' + field.key"
+                  >
+                    @for (option of field.options; track option.value) {
+                      <ion-select-option [value]="option.value">
+                        {{ option.label }}
+                      </ion-select-option>
+                    }
+                  </ion-select>
                 }
                 @case ('chips') {
                   @if (field.options) {
@@ -148,18 +147,17 @@ const DEFAULT_ERRORS: Record<string, string> = {
                         </ion-chip>
                       }
                     </div>
-                    <ion-item lines="none">
-                      <ion-input
-                        [label]="field.label"
-                        labelPlacement="stacked"
-                        placeholder="Type a skill and press Enter"
-                        [attr.data-testid]="'input-' + field.key"
-                        #chipInput
-                        (keydown.enter)="
-                          addChip(field.key, chipInput.value); chipInput.value = ''
-                        "
-                      />
-                    </ion-item>
+                    <ion-input
+                      [label]="field.label"
+                      labelPlacement="stacked"
+                      fill="outline"
+                      placeholder="Type a skill and press Enter"
+                      [attr.data-testid]="'input-' + field.key"
+                      #chipInput
+                      (keydown.enter)="
+                        addChip(field.key, chipInput.value); chipInput.value = ''
+                      "
+                    />
                   }
                 }
                 @case ('checkbox') {
@@ -175,29 +173,27 @@ const DEFAULT_ERRORS: Record<string, string> = {
                   </ion-item>
                 }
                 @case ('textarea') {
-                  <ion-item lines="none">
-                    <ion-textarea
-                      [formControlName]="field.key"
-                      [label]="field.label"
-                      labelPlacement="stacked"
-                      [placeholder]="field.placeholder ?? ''"
-                      [autoGrow]="true"
-                      rows="4"
-                      [attr.data-testid]="'input-' + field.key"
-                    />
-                  </ion-item>
+                  <ion-textarea
+                    [formControlName]="field.key"
+                    [label]="field.label"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [placeholder]="field.placeholder ?? ''"
+                    [autoGrow]="true"
+                    rows="4"
+                    [attr.data-testid]="'input-' + field.key"
+                  />
                 }
                 @default {
-                  <ion-item lines="none">
-                    <ion-input
-                      [formControlName]="field.key"
-                      [label]="field.label"
-                      labelPlacement="stacked"
-                      [type]="inputType(field)"
-                      [placeholder]="field.placeholder ?? ''"
-                      [attr.data-testid]="'input-' + field.key"
-                    />
-                  </ion-item>
+                  <ion-input
+                    [formControlName]="field.key"
+                    [label]="field.label"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    [type]="inputType(field)"
+                    [placeholder]="field.placeholder ?? ''"
+                    [attr.data-testid]="'input-' + field.key"
+                  />
                 }
               }
               @if (errorText(field); as message) {
@@ -259,7 +255,7 @@ const DEFAULT_ERRORS: Record<string, string> = {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #d1d5db;
+      background: #334155;
     }
     .dot.done {
       background: var(--ion-color-primary);
@@ -269,15 +265,20 @@ const DEFAULT_ERRORS: Record<string, string> = {
       outline: 2px solid var(--ion-color-primary);
     }
     .subtitle {
-      color: #6b7280;
+      color: var(--gc-muted);
+      margin-top: 4px;
+    }
+    h1 {
+      margin: 8px 0 4px;
     }
     .field {
-      margin-bottom: 12px;
+      margin-bottom: var(--gc-gap);
     }
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
+      margin: 8px 0;
     }
     ion-note {
       display: block;

@@ -27,11 +27,11 @@ export class StripeElementsService {
         style: {
           base: {
             fontSize: '16px',
-            color: '#111827',
+            color: '#e2e8f0',
             fontFamily: 'system-ui, sans-serif',
-            '::placeholder': { color: '#9ca3af' },
+            '::placeholder': { color: '#64748b' },
           },
-          invalid: { color: '#b91c1c' },
+          invalid: { color: '#fca5a5' },
         },
       });
       this.card.mount(host);

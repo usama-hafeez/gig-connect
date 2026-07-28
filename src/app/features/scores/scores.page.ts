@@ -94,18 +94,21 @@ const METRIC_LABELS: Record<string, string> = {
       display: grid;
       place-items: center;
       gap: 4px;
-      padding: 16px 8px;
+      padding: 18px 8px;
       border-radius: 12px;
-      background: #fef2f2;
-      color: #991b1b;
+      border: 1px solid #7f1d1d;
+      background: #2a1215;
+      color: #fca5a5;
     }
     .gauge.mid {
-      background: #fffbeb;
-      color: #92400e;
+      border-color: #713f12;
+      background: #3a2b07;
+      color: #fcd34d;
     }
     .gauge.good {
-      background: #ecfdf5;
-      color: #065f46;
+      border-color: #134e42;
+      background: #062820;
+      color: #6ee7b7;
     }
     .value {
       font-size: 32px;

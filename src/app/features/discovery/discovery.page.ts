@@ -80,6 +80,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
           <ion-input
             formControlName="query"
             placeholder="Search name, skill or area"
+            fill="outline"
             [clearInput]="true"
             data-testid="filter-query"
             aria-label="Search professionals"
@@ -87,6 +88,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
           <ion-select
             formControlName="category"
             label="Category"
+            fill="outline"
             interface="popover"
             data-testid="filter-category"
           >
@@ -95,7 +97,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
               <ion-select-option [value]="category">{{ category }}</ion-select-option>
             }
           </ion-select>
-          <ion-select formControlName="day" label="Day" interface="popover" data-testid="filter-day">
+          <ion-select formControlName="day" label="Day" fill="outline" interface="popover" data-testid="filter-day">
             <ion-select-option value="any">Any</ion-select-option>
             @for (day of weekdays; track day) {
               <ion-select-option [value]="day">{{ day.toUpperCase() }}</ion-select-option>
@@ -104,6 +106,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
           <ion-select
             formControlName="minRating"
             label="Min rating"
+            fill="outline"
             interface="popover"
             data-testid="filter-rating"
           >
@@ -115,6 +118,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
           <ion-select
             formControlName="maxRate"
             label="Budget"
+            fill="outline"
             interface="popover"
             data-testid="filter-rate"
           >
@@ -203,8 +207,8 @@ import { ProfessionalCardComponent } from './professional-card.component';
   styles: `
     .filters {
       display: flex;
-      gap: 8px;
-      padding: 0 8px;
+      gap: 10px;
+      padding: 8px 12px;
       overflow-x: auto;
       align-items: center;
     }
@@ -236,12 +240,13 @@ import { ProfessionalCardComponent } from './professional-card.component';
     }
     .stale {
       margin: 0;
-      padding: 6px 12px;
-      background: #fef3c7;
+      padding: 8px 16px;
+      background: #3a2b07;
+      color: #fcd34d;
       font-size: 13px;
     }
     .skeletons {
-      padding: 8px;
+      padding: 12px 16px;
     }
     .skeleton-card {
       display: flex;
@@ -253,9 +258,9 @@ import { ProfessionalCardComponent } from './professional-card.component';
       flex: 1;
     }
     .empty {
-      padding: 24px;
+      padding: 32px 24px;
       text-align: center;
-      color: #6b7280;
+      color: var(--gc-muted);
     }
   `,
 })

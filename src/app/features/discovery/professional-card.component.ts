@@ -42,11 +42,11 @@ import { ProfessionalWithDistance } from './filters';
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 12px;
-      margin: 4px 8px;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      background: #fff;
+      padding: 12px 14px;
+      margin: 6px 16px;
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius);
+      background: var(--gc-surface);
       cursor: pointer;
     }
     .avatar {
@@ -71,13 +71,13 @@ import { ProfessionalWithDistance } from './filters';
     .meta {
       margin: 2px 0 0;
       font-size: 13px;
-      color: #6b7280;
+      color: var(--gc-muted);
       display: flex;
       align-items: center;
       gap: 4px;
     }
     ion-icon {
-      color: #f59e0b;
+      color: var(--gc-warn);
     }
   `,
 })

@@ -53,18 +53,20 @@ import { SyncQueueService } from '../core/sync-queue.service';
     .strip {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       box-sizing: border-box;
       height: 38px;
-      padding: 0 12px;
+      padding: 0 16px;
       font-size: 13px;
-      background: #ecfdf5;
-      border-bottom: 1px solid #d1fae5;
+      color: #a7f3d0;
+      background: #062820;
+      border-bottom: 1px solid #134e42;
       z-index: 100;
     }
     .strip.offline {
-      background: #fef3c7;
-      border-color: #fde68a;
+      color: #fcd34d;
+      background: #3a2b07;
+      border-color: #713f12;
     }
     .state,
     .queue {
@@ -73,7 +75,7 @@ import { SyncQueueService } from '../core/sync-queue.service';
       gap: 4px;
     }
     .queue.done {
-      color: #047857;
+      color: var(--gc-success);
     }
     ion-toggle {
       margin-left: auto;

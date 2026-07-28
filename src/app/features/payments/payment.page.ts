@@ -106,16 +106,15 @@ const DEPOSIT_PENCE = 2000;
           <div class="new-card">
             <div #stripeHost [class.hidden]="!stripeMounted" data-testid="stripe-host"></div>
             @if (!stripeMounted) {
-              <ion-item lines="none">
-                <ion-input
-                  [(ngModel)]="manualCardNumber"
-                  label="Card number"
-                  labelPlacement="stacked"
-                  placeholder="4242 4242 4242 4242"
-                  inputmode="numeric"
-                  data-testid="manual-card-input"
-                />
-              </ion-item>
+              <ion-input
+                [(ngModel)]="manualCardNumber"
+                label="Card number"
+                labelPlacement="stacked"
+                fill="outline"
+                placeholder="4242 4242 4242 4242"
+                inputmode="numeric"
+                data-testid="manual-card-input"
+              />
               <ion-note>
                 Stripe Elements is enabled by adding a publishable test key in
                 stripe-key.ts; until then this plain input stands in. Use any Stripe test
@@ -177,33 +176,36 @@ const DEPOSIT_PENCE = 2000;
   `,
   styles: `
     .note {
-      color: #6b7280;
+      color: var(--gc-muted);
       font-size: 13px;
     }
+    ion-radio-group ion-item {
+      margin: 2px 0;
+    }
     .new-card {
-      margin: 8px 0;
-      padding: 8px;
-      border: 1px dashed #d1d5db;
-      border-radius: 8px;
+      margin: 12px 0;
+      padding: 12px;
+      border: 1px dashed var(--gc-border);
+      border-radius: var(--gc-radius);
     }
     .hidden {
       display: none;
     }
     .error {
-      margin: 12px 0;
-      padding: 12px;
-      border-radius: 8px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      margin: var(--gc-gap) 0;
+      padding: 12px 14px;
+      border-radius: var(--gc-radius);
+      background: #2a1215;
+      border: 1px solid #7f1d1d;
     }
     .error-message {
       margin: 0;
       font-weight: 600;
-      color: #991b1b;
+      color: #fca5a5;
     }
     .error-hint {
-      margin: 4px 0 8px;
-      color: #7f1d1d;
+      margin: 4px 0 10px;
+      color: #fecaca;
       font-size: 14px;
     }
     .center {
@@ -215,26 +217,28 @@ const DEPOSIT_PENCE = 2000;
     }
     .success ion-icon {
       font-size: 56px;
-      color: #047857;
+      color: var(--gc-success);
     }
     .tds-backdrop {
       position: fixed;
       inset: 0;
       display: grid;
       place-items: center;
-      background: rgba(17, 24, 39, 0.6);
+      background: rgba(2, 6, 16, 0.7);
       z-index: 1000;
     }
     .tds {
-      background: #fff;
+      background: var(--gc-surface-raised);
+      border: 1px solid var(--gc-border);
       border-radius: 12px;
       padding: 20px;
+      margin: 0 16px;
       max-width: 340px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
     ion-button[expand='block'] {
-      margin-top: 16px;
+      margin-top: var(--gc-gap);
     }
   `,
 })
