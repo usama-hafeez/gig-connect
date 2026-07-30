@@ -77,6 +77,16 @@ export class BookingsService {
     await this.patch(id, { status: 'completed' });
   }
 
+  async cancel(id: string, reason: string): Promise<void> {
+    const existing = this.byId(id);
+    const notes = existing ? `${existing.notes} [Cancelled: ${reason}]`.trim() : '';
+    await this.patch(id, { status: 'cancelled', notes });
+  }
+
+  async reschedule(id: string, date: string, slot: string): Promise<void> {
+    await this.patch(id, { date, slot });
+  }
+
   async review(id: string, review: Review): Promise<void> {
     await this.patch(id, { status: 'reviewed', review });
   }

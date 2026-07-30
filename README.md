@@ -4,20 +4,24 @@
 
 ![Demo: onboarding, discovery with map, booking offline, reconnect sync](docs/demo.gif)
 
-*The GIF (recorded headlessly by `scripts/record-demo.mjs`) shows the wizard,
-discovery, an offline booking queueing, and the reconnect sync. The install
-step cannot be captured headlessly — installability is instead asserted by
-the e2e suite (`e2e/pwa.spec.ts`): manifest fields, icon sizes, and the
-service worker serving the shell with the network gone.*
+*The GIF (recorded headlessly by `scripts/record-demo.mjs`) tours the wizard,
+home dashboard, discovery, an offline booking queueing, and the reconnect
+sync. The install step cannot be captured headlessly — installability is
+instead asserted by the e2e suite (`e2e/pwa.spec.ts`): manifest fields, icon
+sizes, and the service worker serving the shell with the network gone.*
 
-A public, clean-room demo of a booking PWA: a 14-step branching onboarding
-wizard, search with a synchronized map and list, an offline-first booking
-flow that queues and syncs, and a payment flow that handles failure honestly.
-Fully static — everything runs in the browser, deployed to GitHub Pages,
-measured by Lighthouse CI on every push.
+A public, clean-room demo of a booking platform PWA with a full product
+surface — 34 screens across eight modules: a 14-step branching onboarding
+wizard, discovery with a synchronized map and list, the complete booking
+lifecycle (including reschedule and cancel), payments with saved cards and
+receipts, messaging with delivery states, an in-app notification centre,
+professional-side event ticketing, and a full account area. Offline-first
+throughout. Fully static — everything runs in the browser, deployed to
+GitHub Pages, gated by Lighthouse CI on every push.
 
 Angular 20, Ionic 8, TypeScript, RxJS, Angular service worker, Leaflet.
-All data is fabricated. Nothing leaves your browser.
+Every module name, screen and record is invented for this demo; all data is
+fabricated and nothing leaves your browser.
 
 ## The problem this models
 
@@ -55,6 +59,21 @@ real product problems:
   3D Secure failed, and a network drop mid-confirm. Every failure states in
   plain English that no money moved and offers a retry. The state machine
   is a pure function covered by a table-driven test.
+→ **Messaging**: an inbox per professional with a local-first store. Sent
+  messages walk a sending → sent → delivered state machine (pure,
+  unit-tested); the other side is a simulator that "types", then replies
+  deterministically. Attachments are visibly disabled rather than faked.
+→ **Notifications**: a seeded in-app feed plus live entries — when the
+  simulated professional confirms a booking, the confirmation lands in the
+  notification centre through the same realtime layer as everything else.
+→ **Events**: the professional-side ticketing module — events with pricing
+  tiers, sales counts and attendee lists, plus an entry pass that draws a
+  deterministic QR-*looking* pattern, labelled as decorative. A real QR
+  would imply a working ticket, so the demo deliberately doesn't make one.
+→ **Account**: profile, addresses, wallet (saved test cards), payment
+  history with receipts (fed by real in-app demo payments), favourites,
+  offers, referral, settings, help centre and support — the unglamorous
+  screens that make it feel like a product rather than a feature demo.
 → **Realtime**: booking status changes fan out to other open tabs over
   BroadcastChannel — open two tabs and watch a booking confirm in both.
 
@@ -83,30 +102,27 @@ so instead of pretending:
 Nothing here is quoted from any production system; everything is measured
 against this repo, at this repo's scale. The authoritative numbers come
 from CI on every push to main: Lighthouse CI writes them to
-`public/lighthouse/scores.json` (rendered with the commit SHA on the
-deployed app's Scores tab) and to the badge at the top of this page. The
-build fails if performance drops below 0.70 or accessibility,
-best-practices or SEO drop below 0.95 (`lighthouserc.json`).
+`public/lighthouse/scores.json` (committed back with the measured commit's
+SHA) and to the badge at the top of this page. The build fails if
+performance drops below 0.70 or accessibility, best-practices or SEO drop
+below 0.95 (`lighthouserc.json`).
 
 Test suites, both green at the commit that ships this README:
 
-→ Unit (Vitest): 37 tests in 5 files — wizard resume/persistence,
+→ Unit (Vitest): 49 tests in 7 files — wizard resume/persistence,
   validators, sync-engine replay semantics, the table-driven payment state
-  machine, discovery filters.
-→ End-to-end (Playwright, against the production build): 8 tests — the
+  machine, discovery filters, the chat delivery state machine and reply
+  simulator, and the seed builders' determinism.
+→ End-to-end (Playwright, against the production build): 10 tests — the
   close-tab-and-resume wizard test, per-step validation, offline booking
   queue + reconnect sync, cached discovery offline, all five payment
-  outcomes with retries, manifest install criteria, and the service worker
-  serving the shell offline.
+  outcomes with retries, a chat round-trip with delivery ticks and a
+  simulated reply, the event module and its demo pass, manifest install
+  criteria, and the service worker serving the shell offline.
 
-Local baseline, measured on a WSL dev machine under load (Lighthouse 12,
-mobile emulation, median of 3 — expect CI runners to land somewhat higher):
-
-→ Performance 0.65 (runs: 0.52 / 0.65 / 0.68) — FCP ~3.2 s, LCP ~3.9 s,
-  TBT ~570 ms under 4x CPU throttle.
-→ Accessibility 1.00, best practices 1.00, SEO 1.00 on every run.
-→ Initial bundle: 250 kB gzipped over 14 files (1.10 MB raw); discovery
-  (including Leaflet) is a lazy chunk.
+Bundle shape at this commit: initial payload ~228 kB gzipped (1.14 MB raw);
+all 30+ screens are lazy routes, so discovery (including Leaflet), chat,
+events and the account pages each load on first visit only.
 
 Two honest notes on the numbers:
 
@@ -134,7 +150,8 @@ npm test      # unit tests (Vitest): wizard state, validators, sync engine,
               # payment state machine, discovery filters
 npm run build # production build — required once before e2e
 npm run e2e   # Playwright: resume-onboarding, offline sync, payment
-              # scenarios, PWA install criteria + offline shell
+              # scenarios, chat + events modules, PWA install criteria
+              # + offline shell
 ```
 
 To try the offline flow by hand: open the app, flip "Simulate offline" in
@@ -148,16 +165,22 @@ required), copy the *publishable* test key into
 
 ## What this demo does not handle
 
-Deliberately out of scope: messaging, event ticketing, QR codes, push
-notifications, real payment capture, and any backend at all. Also worth
-knowing:
+Deliberately out of scope: push notifications (needs a push server), real
+payment capture, scannable QR tickets, and any backend at all. Messaging
+and event ticketing are demoed as fully mocked modules — the other end of
+every conversation is a simulator, and event passes are decorative. Also
+worth knowing:
 
 → "Realtime" is BroadcastChannel: same browser, different tabs only.
 → The "server" is IndexedDB in your browser; clearing site data resets it.
+→ The offline sync queue covers bookings, the flow where it matters most.
+  The newer modules (chat, wallet, addresses, events) are local-first
+  instead: they persist on-device immediately, so they work offline by
+  nature, but they have no replay semantics to demonstrate.
 → Offline queue conflicts are resolved by last-write-wins replay — fine
   here, not a general answer.
-→ Seed coordinates sit on real London map tiles, but every person, name
-  and rating is generated fake data.
+→ Seed coordinates sit on real London map tiles, but every person, name,
+  message, event and rating is generated fake data.
 
 MIT licensed. Built as a portfolio demonstration; the case study it
 accompanies describes the production system this models.

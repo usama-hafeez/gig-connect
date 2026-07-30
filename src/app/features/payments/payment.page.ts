@@ -19,6 +19,7 @@ import {
 } from '@ionic/angular/standalone';
 import { BookingsService } from '../../core/bookings.service';
 import { ConnectivityService } from '../../core/connectivity.service';
+import { TransactionsService } from '../../core/transactions.service';
 import {
   confirmPayment,
   IntentStatus,
@@ -247,6 +248,7 @@ export class PaymentPage implements OnDestroy {
   private readonly bookings = inject(BookingsService);
   private readonly connectivity = inject(ConnectivityService);
   private readonly stripeElements = inject(StripeElementsService);
+  private readonly transactions = inject(TransactionsService);
   private readonly cdr = inject(ChangeDetectorRef);
 
   // Ionic's router outlet does not bind route params to inputs.
@@ -309,6 +311,13 @@ export class PaymentPage implements OnDestroy {
         amount: this.deposit,
         last4: last4(cardNumber),
         paidAt: new Date().toISOString(),
+      });
+      const booking = this.bookings.byId(this.bookingId);
+      await this.transactions.record({
+        description: booking ? `Deposit — ${booking.professionalName}` : 'Booking deposit',
+        amount: this.deposit,
+        last4: last4(cardNumber),
+        bookingId: this.bookingId,
       });
       this.status = 'succeeded';
     } else {

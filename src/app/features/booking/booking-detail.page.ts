@@ -79,6 +79,14 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
               Waiting for {{ booking.professionalName }} to confirm — in this demo the
               professional responds within a few seconds.
             </ion-note>
+            <div class="row">
+              <ion-button fill="outline" size="small" (click)="reschedule(booking)" data-testid="reschedule-btn">
+                Reschedule
+              </ion-button>
+              <ion-button fill="outline" size="small" color="danger" (click)="cancel(booking)" data-testid="cancel-btn">
+                Cancel booking
+              </ion-button>
+            </div>
           }
           @case ('confirmed') {
             @if (!booking.payment) {
@@ -94,6 +102,20 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
             <ion-button fill="outline" (click)="complete(booking)" data-testid="complete-btn">
               Mark as completed
             </ion-button>
+            <div class="row">
+              <ion-button fill="outline" size="small" (click)="reschedule(booking)" data-testid="reschedule-btn">
+                Reschedule
+              </ion-button>
+              <ion-button fill="outline" size="small" color="danger" (click)="cancel(booking)" data-testid="cancel-btn">
+                Cancel booking
+              </ion-button>
+            </div>
+          }
+          @case ('cancelled') {
+            <ion-note data-testid="cancelled-note">
+              This booking was cancelled. You can rebook from the professional's profile at any
+              time.
+            </ion-note>
           }
           @case ('completed') {
             <h2>Leave a review</h2>
@@ -189,6 +211,10 @@ import { STATUS_LABELS, STATUS_ORDER, statusColor } from './status';
       margin-top: 12px;
       margin-right: 8px;
     }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
   `,
 })
 export class BookingDetailPage {
@@ -230,6 +256,14 @@ export class BookingDetailPage {
 
   pay(booking: Booking): void {
     void this.router.navigate(['/tabs/pay', booking.id]);
+  }
+
+  reschedule(booking: Booking): void {
+    void this.router.navigate(['/tabs/bookings', booking.id, 'reschedule']);
+  }
+
+  cancel(booking: Booking): void {
+    void this.router.navigate(['/tabs/bookings', booking.id, 'cancel']);
   }
 
   async complete(booking: Booking): Promise<void> {

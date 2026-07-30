@@ -173,7 +173,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
               *cdkVirtualFor="let pro of filtered$ | async; trackBy: trackById"
               [professional]="pro"
               [selected]="pro.id === (selectedId$ | async)"
-              (cardSelected)="select($event)"
+              (cardSelected)="openProfile($event)"
               (book)="startBooking($event)"
             />
             @if ((filtered$ | async)?.length === 0) {
@@ -195,6 +195,7 @@ import { ProfessionalCardComponent } from './professional-card.component';
                 <app-professional-card
                   [professional]="pro"
                   [selected]="true"
+                  (cardSelected)="openProfile($event)"
                   (book)="startBooking($event)"
                 />
               </div>
@@ -316,6 +317,10 @@ export class DiscoveryPage implements OnInit {
 
   startBooking(professionalId: string): void {
     void this.router.navigate(['/tabs/book', professionalId]);
+  }
+
+  openProfile(professionalId: string): void {
+    void this.router.navigate(['/tabs/discover/pro', professionalId]);
   }
 
   selectedPro(list: ProfessionalWithDistance[] | null): ProfessionalWithDistance | undefined {

@@ -2,7 +2,7 @@
 // role of the backend database; `cache_*` stores are the client-side copy
 // used when offline; `sync_queue` holds actions taken offline.
 const DB_NAME = 'gigconnect-demo';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export const STORES = {
   serverProfessionals: 'server_professionals',
@@ -11,6 +11,16 @@ export const STORES = {
   cacheBookings: 'cache_bookings',
   syncQueue: 'sync_queue',
   meta: 'meta',
+  // v2 — local-first module stores (no sync queue; they work offline by nature)
+  conversations: 'conversations',
+  messages: 'messages',
+  notifications: 'notifications',
+  transactions: 'transactions',
+  cards: 'cards',
+  addresses: 'addresses',
+  favourites: 'favourites',
+  events: 'events',
+  profile: 'profile',
 } as const;
 
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -70,4 +80,16 @@ export async function idbPutAll(store: string, values: unknown[]): Promise<void>
 export async function idbDelete(store: string, key: string): Promise<void> {
   const db = await openDb();
   await request(db.transaction(store, 'readwrite').objectStore(store).delete(key));
+}
+
+/** Seed a store once, guarded by a flag in the meta store. */
+export async function idbEnsureSeeded(
+  metaKey: string,
+  store: string,
+  build: () => unknown[],
+): Promise<void> {
+  const done = await idbGet<{ key: string }>(STORES.meta, metaKey);
+  if (done) return;
+  await idbPutAll(store, build());
+  await idbPut(STORES.meta, { key: metaKey });
 }

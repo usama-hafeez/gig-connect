@@ -6,6 +6,7 @@ export const STATUS_LABELS: Record<BookingStatus, string> = {
   confirmed: 'Confirmed',
   completed: 'Completed',
   reviewed: 'Reviewed',
+  cancelled: 'Cancelled',
 };
 
 export const STATUS_ORDER: BookingStatus[] = [
@@ -27,5 +28,7 @@ export function statusColor(status: BookingStatus): string {
       return 'tertiary';
     case 'reviewed':
       return 'success';
+    case 'cancelled':
+      return 'danger';
   }
 }

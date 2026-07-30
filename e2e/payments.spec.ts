@@ -8,7 +8,7 @@ import { createBookingViaUi, seedOnboardingComplete } from './helpers';
 
 async function bookAndReachPayment(page: Page): Promise<void> {
   await seedOnboardingComplete(page);
-  await page.goto('/');
+  await page.goto('/tabs/discover');
   await expect(page.locator('[data-testid^="book-btn-"]').first()).toBeVisible({
     timeout: 20_000,
   });

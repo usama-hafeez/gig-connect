@@ -6,7 +6,8 @@
 //   npm run build
 //   npx http-server dist/gigconnect-demo/browser -p 4310 -c-1 --proxy "http://localhost:4310?" &
 //   node scripts/record-demo.mjs
-// Scenes: wizard → discover (list + map) → offline booking → reconnect sync.
+// Scenes: wizard → home → discover (list + map) → offline booking →
+// reconnect sync → chat round-trip → event pass.
 import { chromium } from '@playwright/test';
 import gifenc from 'gifenc';
 import { PNG } from 'pngjs';
@@ -61,9 +62,15 @@ await page.evaluate(() => {
     JSON.stringify({ userType: 'client', stepIndex: 13, data: {}, completed: true }),
   );
 });
+// Scene 2 — home dashboard.
+await page.goto(`${BASE}/tabs/home`);
+await page.getByTestId('greeting').waitFor({ timeout: 30_000 });
+await pause(900);
+await shoot(1100);
+
 await page.goto(`${BASE}/tabs/discover`);
 
-// Scene 2 — discovery: cards, then the map, back to list.
+// Scene 3 — discovery: cards, then the map, back to list.
 await page.locator('[data-testid^="book-btn-"]').first().waitFor({ timeout: 30_000 });
 await pause(600);
 await shoot(900);
@@ -73,7 +80,7 @@ await shoot(1200);
 await page.getByTestId('view-list').click();
 await pause(400);
 
-// Scene 3 — go offline and book: it queues instead of failing.
+// Scene 4 — go offline and book: it queues instead of failing.
 await page.getByTestId('offline-toggle').click();
 await pause(400);
 await shoot(900);
@@ -100,14 +107,36 @@ await page.getByTestId('submit-booking-btn').click();
 await page.getByTestId('queued-note').waitFor();
 await shoot(1400); // "Waiting to sync" + queue badge
 
-// Scene 4 — reconnect: watch it sync and get confirmed.
+// Scene 5 — reconnect: watch it sync and get confirmed.
 await page.getByTestId('offline-toggle').click();
 await shoot(500, 4); // syncing frames
 await page
   .getByTestId('detail-status')
   .filter({ hasText: 'Confirmed' })
   .waitFor({ timeout: 20_000 });
-await shoot(1800);
+await shoot(1600);
+
+// Scene 6 — chat: open a thread, send, watch the simulated reply arrive.
+await page.goto(`${BASE}/tabs/inbox`);
+await page.getByTestId('conv-conv-01').waitFor({ timeout: 15_000 });
+await shoot(900);
+await page.getByTestId('conv-conv-01').click();
+await page.getByTestId('chat-bubble').first().waitFor({ timeout: 15_000 });
+await input('chat-input').fill('Are you free on Saturday?');
+await shoot(700);
+await page.getByTestId('chat-send-btn').click();
+await pause(1900);
+await shoot(700); // typing indicator
+await pause(1800);
+await shoot(1400); // reply arrived
+
+// Scene 7 — events: tiers and the clearly-fake demo pass.
+await page.goto(`${BASE}/tabs/events/evt-01`);
+await page.getByTestId('tier-Standard').waitFor({ timeout: 15_000 });
+await shoot(1100);
+await page.getByTestId('view-pass-btn').click();
+await page.getByTestId('event-pass').waitFor();
+await shoot(1700);
 
 await browser.close();
 

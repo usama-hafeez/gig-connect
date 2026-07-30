@@ -7,7 +7,7 @@ import { createBookingViaUi, seedOnboardingComplete } from './helpers';
 
 test('a booking created offline queues, then syncs on reconnect', async ({ page }) => {
   await seedOnboardingComplete(page);
-  await page.goto('/');
+  await page.goto('/tabs/discover');
   await expect(page.locator('[data-testid^="book-btn-"]').first()).toBeVisible({
     timeout: 20_000,
   });
@@ -35,7 +35,7 @@ test('a booking created offline queues, then syncs on reconnect', async ({ page 
 
 test('discovery falls back to cached data when offline', async ({ page }) => {
   await seedOnboardingComplete(page);
-  await page.goto('/');
+  await page.goto('/tabs/discover');
   await expect(page.locator('[data-testid^="book-btn-"]').first()).toBeVisible({
     timeout: 20_000,
   });

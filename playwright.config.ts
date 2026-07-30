@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: 'app',
-      testMatch: /(onboarding-resume|offline-sync|payments)\.spec\.ts/,
+      testMatch: /(onboarding-resume|offline-sync|payments|modules)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4300' },
     },
     {
